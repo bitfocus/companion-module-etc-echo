@@ -5,7 +5,7 @@
 // 	isOff: Uint8Array;
 // }
 
-import { logger } from "./logging.js"
+import { logger } from './logging.js'
 
 const log = logger('State')
 

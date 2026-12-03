@@ -58,7 +58,13 @@ class ModuleInstance extends InstanceBase {
 		}
 		this.EchoData = createEchoState()
 
-		createUDPServer(this)
+		// create udp socket
+		if (!this.config.host) {
+			this.updateStatus(InstanceStatus.BadConfig)
+		} else {
+			this.updateStatus(InstanceStatus.Connecting)
+			this.udp = createUDPServer(this)
+		}
 	}
 
 	// Return config fields for web config
