@@ -16,6 +16,7 @@ export function UpdatePresetDefinitions(self) {
 		feedbacks: [
 			{
 				feedbackId: 'SpaceOff',
+				options: { space: 1 },
 				style: {
 					bgcolor: colors.red,
 					color: colors.white,
@@ -51,7 +52,7 @@ export function UpdatePresetDefinitions(self) {
 			feedbacks: [
 				{
 					feedbackId: 'ActivePreset',
-					options: { preset: i },
+					options: { preset: i, space: 1 },
 					style: {
 						bgcolor: colors.green,
 						color: colors.white,
