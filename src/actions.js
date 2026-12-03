@@ -119,7 +119,7 @@ export function UpdateActions(self) {
 				{
 					id: 'seq',
 					type: 'number',
-					label: 'Preset Number',
+					label: 'Sequence Number',
 					default: 1,
 					min: 1,
 					max: 4,
