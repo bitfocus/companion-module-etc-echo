@@ -9,7 +9,7 @@ export function UpdatePresetDefinitions(self) {
 		type: 'button',
 		style: {
 			text: 'Space Off',
-			size: 18,
+			size: 14,
 			color: colors.white,
 			bgcolor: colors.redText,
 		},
@@ -39,7 +39,7 @@ export function UpdatePresetDefinitions(self) {
 			type: 'button',
 			style: {
 				text: `Preset ${i}`,
-				size: 18,
+				size: 14,
 				color: colors.white,
 				bgcolor: colors.greenText,
 			},

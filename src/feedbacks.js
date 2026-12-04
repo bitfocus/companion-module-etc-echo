@@ -69,7 +69,7 @@ export async function UpdateFeedbacks(self) {
 			},
 		},
 		CheckInt: {
-			name: 'ZoneIntensity',
+			name: 'Zone Intensity',
 			type: 'boolean',
 			defaultStyle: {
 				bgcolor: colors.amber,

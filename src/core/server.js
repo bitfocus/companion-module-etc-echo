@@ -37,9 +37,7 @@ export function createUDPServer(self) {
 
 			self.checkFeedbacks()
 			self.log('info', 'Zone intensity data received')
-		}
-
-		if ((m = data.match(/^E>pst act:\s*(\d+),\s*(.+?)\s*$/))) {
+		} else if ((m = data.match(/^E>pst act:\s*(\d+),\s*(.+?)\s*$/))) {
 			setPreset(self.EchoData, toIdx(m[1]), m[2].trim())
 			self.checkFeedbacks()
 			self.log('info', 'Preset data received')
@@ -48,9 +46,13 @@ export function createUDPServer(self) {
 			self.checkFeedbacks()
 			self.log('info', 'Space off data received')
 		} else if ((m = data.match(/^E>seq act:\s*(\d+),\s*(\d+),\s*(\d+)\s*$/))) {
-			setSequence(self.EchoData, toIdx(m[1]), toIdx(m[2]), parseInt(m[3], 10))
+			setSequence(self.EchoData, toIdx(m[1]), toIdx(m[2]), parseInt(m[3], 1))
 			self.checkFeedbacks()
-			self.log('info', 'Sequence data received')
+			self.log('info', 'Sequence activate data received')
+		} else if ((m = data.match(/^E>seq dact:\s*(\d+),\s*(\d+),\s*(\d+)\s*$/))) {
+			setSequence(self.EchoData, toIdx(m[1]), toIdx(m[2]), parseInt(m[3], 0))
+			self.checkFeedbacks()
+			self.log('info', 'Sequence deactivate data received')
 		} else if (data.startsWith('E>lok:')) {
 			self.log('info', 'Sync data received')
 		} else {
