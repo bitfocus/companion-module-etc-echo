@@ -11,7 +11,7 @@ export function UpdatePresetDefinitions(self) {
 			text: 'Space Off',
 			size: 14,
 			color: colors.white,
-			bgcolor: colors.redText,
+			bgcolor: colors.darkRed,
 		},
 		feedbacks: [
 			{
@@ -41,7 +41,7 @@ export function UpdatePresetDefinitions(self) {
 				text: `Preset ${i}`,
 				size: 14,
 				color: colors.white,
-				bgcolor: colors.greenText,
+				bgcolor: colors.darkGreen,
 			},
 			steps: [
 				{

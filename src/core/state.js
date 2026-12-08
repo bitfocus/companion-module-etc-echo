@@ -5,14 +5,10 @@
 // 	isOff: Uint8Array;
 // }
 
-import { logger } from './logging.js'
-
-const log = logger('State')
-
 export function createEchoState() {
 	return {
 		zones: new Uint8Array(16 * 16),
-		sequences: new Uint8Array(16 * 4),
+		sequences: new Uint8Array(16),
 		presets: new Uint8Array(16),
 		isOff: new Uint8Array(16).fill(1),
 	}
@@ -20,8 +16,7 @@ export function createEchoState() {
 
 export function setZone(state, space, zone, int) {
 	if (space < 0 || space > 15 || zone < 0 || zone > 15 || int < 0 || int > 255 || !Number.isInteger(int)) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
 	state.zones[(space << 4) + zone] = int
@@ -29,40 +24,32 @@ export function setZone(state, space, zone, int) {
 
 export function getZone(state, space, zone) {
 	if (space < 0 || space > 15 || zone < 0 || zone > 15) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
 	return state.zones[(space << 4) + zone]
 }
 
-export function setSequence(state, space, seq, active) {
-	if (space < 0 || space > 15 || seq < 0 || seq > 3) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+/** Echo sends back which sequence is active, 0 means none */
+export function setActiveSequence(state, space, seq) {
+	if (space < 0 || space > 15 || seq < 0 || seq > 4) {
+		return false
 	}
 
-	if (active != 1 && active != 0) {
-		log.warn('Invalid parameters sent to state store...')
-		return
-	}
-
-	state.sequences[(space << 2) + seq] = active
+	state.sequences[space] = seq
 }
 
-export function getSequence(state, space, seq) {
+export function getActiveSequence(state, space, seq) {
 	if (space < 0 || space > 15 || seq < 0 || seq > 3) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
-	return state.sequences[(space << 2) + seq]
+	return state.sequences[space]
 }
 
 export function setOff(state, space, offStatus) {
 	if (space < 0 || space > 15) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
 	state.isOff[space] = offStatus
@@ -70,17 +57,15 @@ export function setOff(state, space, offStatus) {
 
 export function getOff(state, space) {
 	if (space < 0 || space > 15) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
 	return state.isOff[space]
 }
 
 export function setPreset(state, space, preset) {
-	if (space < 0 || space > 15 || preset < -1 || preset > 15) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+	if (space < 0 || space > 15 || !Number.isInteger(preset) || preset < 0 || preset > 15) {
+		return false
 	}
 
 	state.presets[space] = preset
@@ -88,8 +73,7 @@ export function setPreset(state, space, preset) {
 
 export function getPreset(state, space) {
 	if (space < 0 || space > 15) {
-		log.warn('Invalid parameters sent to state store...')
-		return
+		return false
 	}
 
 	return state.presets[space]
