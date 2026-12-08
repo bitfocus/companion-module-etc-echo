@@ -42,12 +42,11 @@ class ModuleInstance extends InstanceBase {
 	async configUpdated(config) {
 		await this.destroy()
 
-		this.config = config
-
 		// init state
 		if (this.EchoData) {
 			delete this.EchoData
 		}
+		this.config = config
 		this.EchoData = createEchoState()
 
 		// create udp socket

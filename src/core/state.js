@@ -41,8 +41,8 @@ export function setActiveSequence(state, space, seq) {
 	return true
 }
 
-export function getActiveSequence(state, space, seq) {
-	if (space < 0 || space > 15 || seq < 0 || seq > 3) {
+export function getActiveSequence(state, space) {
+	if (space < 0 || space > 15) {
 		return false
 	}
 

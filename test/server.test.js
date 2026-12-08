@@ -4,20 +4,28 @@ import { createEchoState, getZone, getActiveSequence, getOff, getPreset } from '
 import { handleMessage } from '../src/core/server.js'
 
 function makeContext() {
-  const logs = []
-  const variables = {}
-  let feedbacksChecked = false
+	const logs = []
+	const variables = {}
+	let feedbacksChecked = false
 
-  return {
-    echoData: createEchoState(),
-    logs,     
-    variables,
-    get feedbacksChecked() { return feedbacksChecked },
+	return {
+		echoData: createEchoState(),
+		logs,
+		variables,
+		get feedbacksChecked() {
+			return feedbacksChecked
+		},
 
-    log(level, message) { logs.push({ level, message }) },
-    setVariableValues(vals) { Object.assign(variables, vals) },
-    checkFeedbacks() { feedbacksChecked = true },
-  }
+		log(level, message) {
+			logs.push({ level, message })
+		},
+		setVariableValues(vals) {
+			Object.assign(variables, vals)
+		},
+		checkFeedbacks() {
+			feedbacksChecked = true
+		},
+	}
 }
 
 describe('handleMessage', () => {
@@ -32,8 +40,8 @@ describe('handleMessage', () => {
 		assert.strictEqual(getZone(ctx.echoData, 0, 1), 128)
 		assert.strictEqual(ctx.feedbacksChecked, true)
 		assert.ok(
-			ctx.logs.some(l => l.level === 'debug'),
-			true,
+			ctx.logs.some((l) => l.level === 'debug'),
+			'expected a warning log',
 		)
 	})
 
@@ -41,6 +49,11 @@ describe('handleMessage', () => {
 		handleMessage('E>pst act: 3, 7\r\n', ctx)
 		assert.strictEqual(getPreset(ctx.echoData, 2), 7)
 		assert.deepStrictEqual(ctx.variables, { space3_preset: 7 })
+	})
+
+	it('accepts preset 0 as none active', () => {
+		handleMessage('E>pst act: 1, 0\r\n', ctx)
+		assert.strictEqual(getPreset(ctx.echoData, 0), 0)
 	})
 
 	it('parses space off', () => {
@@ -63,8 +76,8 @@ describe('handleMessage', () => {
 	it('warns on bad zone data but does not crash', () => {
 		handleMessage('E>zone int: 99,1,50\r\n', ctx)
 		assert.ok(
-			ctx.logs.some(l => l.level === 'warn'),
-			true,
+			ctx.logs.some((l) => l.level === 'warn'),
+			'expected a warning log',
 		)
 		assert.strictEqual(ctx.feedbacksChecked, true) // still updates feedbacks for valid chunks
 	})
@@ -72,8 +85,8 @@ describe('handleMessage', () => {
 	it('warns on unexpected data', () => {
 		handleMessage('E>totally unknown\r\n', ctx)
 		assert.ok(
-			ctx.logs.some(l => l.message.includes('Unexpected')),
-			true,
+			ctx.logs.some((l) => l.message.includes('Unexpected')),
+			'expected a warning log',
 		)
 	})
 })
