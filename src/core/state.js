@@ -20,6 +20,7 @@ export function setZone(state, space, zone, int) {
 	}
 
 	state.zones[(space << 4) + zone] = int
+	return true
 }
 
 export function getZone(state, space, zone) {
@@ -37,6 +38,7 @@ export function setActiveSequence(state, space, seq) {
 	}
 
 	state.sequences[space] = seq
+	return true
 }
 
 export function getActiveSequence(state, space, seq) {
@@ -53,6 +55,7 @@ export function setOff(state, space, offStatus) {
 	}
 
 	state.isOff[space] = offStatus
+	return true
 }
 
 export function getOff(state, space) {
@@ -69,6 +72,7 @@ export function setPreset(state, space, preset) {
 	}
 
 	state.presets[space] = preset
+	return true
 }
 
 export function getPreset(state, space) {
