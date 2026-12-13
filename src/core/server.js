@@ -24,7 +24,7 @@ export function handleMessage(data, { echoData, log, setVariableValues, checkFee
 		const spIdx = toIdx(m[1])
 		const preset = parseInt(m[2].trim(), 10)
 		if (setPreset(echoData, spIdx, preset)) {
-			setVariableValues({ [`space${parseInt(m[1], 10)}_preset`]: preset })
+			setVariableValues({ [`space${parseInt(m[1], 10)}_preset`]: preset === 255 ? -1 : preset })
 			checkFeedbacks()
 			log('debug', `Preset data received: space ${spIdx}, preset ${preset}`)
 		} else {

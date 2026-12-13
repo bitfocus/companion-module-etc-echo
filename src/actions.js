@@ -127,7 +127,7 @@ export function UpdateActions(self) {
 				},
 			],
 			callback: async (event) => {
-				const cmd = 'E$seq dect: ' + event.options.space + ', ' + event.options.seq + '\r'
+				const cmd = 'E$seq dact: ' + event.options.space + ', ' + event.options.seq + '\r'
 				await sendUDP(cmd)
 			},
 		},

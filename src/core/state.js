@@ -68,7 +68,12 @@ export function getOff(state, space) {
 
 export function setPreset(state, space, preset) {
 	if (space < 0 || space > 15 || !Number.isInteger(preset) || preset < 0 || preset > 15) {
-		return false
+		if (preset === 255) {
+			// Echo replies with 255 when a valid preset isn't active. 0 is a valid preset.
+			return -1
+		} else {
+			return false
+		}
 	}
 
 	state.presets[space] = preset
