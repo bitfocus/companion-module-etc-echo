@@ -51,8 +51,8 @@ describe('handleMessage', () => {
 		assert.deepStrictEqual(ctx.variables, { space3_preset: 7 })
 	})
 
-	it('accepts preset 0 as none active', () => {
-		handleMessage('E>pst act: 1, 0\r\n', ctx)
+	it('accepts preset 255 as none active', () => {
+		handleMessage('E>pst act: 1, 255\r\n', ctx)
 		assert.strictEqual(getPreset(ctx.echoData, 0), 0)
 	})
 
