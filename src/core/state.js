@@ -15,7 +15,7 @@ export function createEchoState() {
 }
 
 export function setZone(state, space, zone, int) {
-	if (space < 0 || space > 15 || zone < 0 || zone > 15 || int < 0 || int > 255 || !Number.isInteger(int)) {
+	if (space < 0 || space > 16 || zone < 0 || zone > 16 || int < 0 || int > 255 || !Number.isInteger(int)) {
 		return false
 	}
 
@@ -24,7 +24,7 @@ export function setZone(state, space, zone, int) {
 }
 
 export function getZone(state, space, zone) {
-	if (space < 0 || space > 15 || zone < 0 || zone > 15) {
+	if (space < 0 || space > 16 || zone < 0 || zone > 16) {
 		return false
 	}
 
@@ -33,7 +33,7 @@ export function getZone(state, space, zone) {
 
 /** Echo sends back which sequence is active, 0 means none */
 export function setActiveSequence(state, space, seq) {
-	if (space < 0 || space > 15 || seq < 0 || seq > 4) {
+	if (space < 0 || space > 16 || seq < 0 || seq > 4) {
 		return false
 	}
 
@@ -42,7 +42,7 @@ export function setActiveSequence(state, space, seq) {
 }
 
 export function getActiveSequence(state, space) {
-	if (space < 0 || space > 15) {
+	if (space < 0 || space > 16) {
 		return false
 	}
 
@@ -50,7 +50,7 @@ export function getActiveSequence(state, space) {
 }
 
 export function setOff(state, space, offStatus) {
-	if (space < 0 || space > 15) {
+	if (space < 0 || space > 16) {
 		return false
 	}
 
@@ -59,7 +59,7 @@ export function setOff(state, space, offStatus) {
 }
 
 export function getOff(state, space) {
-	if (space < 0 || space > 15) {
+	if (space < 0 || space > 16) {
 		return false
 	}
 
@@ -67,7 +67,7 @@ export function getOff(state, space) {
 }
 
 export function setPreset(state, space, preset) {
-	if (space < 0 || space > 15 || !Number.isInteger(preset) || preset < 0 || preset > 15) {
+	if (space < 0 || space > 16 || !Number.isInteger(preset) || preset < 0 || preset > 15) {
 		if (preset === 255) {
 			// Echo replies with 255 when a valid preset isn't active. 0 is a valid preset.
 			return -1
@@ -81,7 +81,7 @@ export function setPreset(state, space, preset) {
 }
 
 export function getPreset(state, space) {
-	if (space < 0 || space > 15) {
+	if (space < 0 || space > 16) {
 		return false
 	}
 

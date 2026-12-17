@@ -19,8 +19,6 @@ class ModuleInstance extends InstanceBase {
 
 		await this.configUpdated(config)
 
-		this.updateStatus(InstanceStatus.Ok)
-
 		this.updateActions() // export actions
 		this.updateFeedbacks() // export feedbacks
 		this.updateVariableDefinitions() // export variable definitions

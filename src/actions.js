@@ -4,7 +4,7 @@ export function UpdateActions(self) {
 		const sendBuf = Buffer.from(msg, 'latin1')
 
 		if (!self.udp) {
-			self.log('warning', 'UDP client not connected')
+			self.log('warn', 'UDP client not connected')
 			return
 		}
 
