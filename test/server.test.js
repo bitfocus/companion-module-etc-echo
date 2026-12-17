@@ -53,7 +53,7 @@ describe('handleMessage', () => {
 
 	it('accepts preset 255 as none active', () => {
 		handleMessage('E>pst act: 1, 255\r\n', ctx)
-		assert.strictEqual(getPreset(ctx.echoData, 0), 0)
+		assert.strictEqual(getPreset(ctx.echoData, 0), 255)
 	})
 
 	it('parses space off', () => {
@@ -88,5 +88,23 @@ describe('handleMessage', () => {
 			ctx.logs.some((l) => l.message.includes('Unexpected')),
 			'expected a warning log',
 		)
+	})
+
+	it('stores preset 16', () => {
+		handleMessage('E>pst act: 1, 16\r\n', ctx)
+		assert.strictEqual(getPreset(ctx.echoData, 0), 16)
+		assert.deepStrictEqual(ctx.variables, { space1_preset: 16 })
+	})
+
+	it('stores 255 as a sentinel in state but exposes -1 to variables', () => {
+		handleMessage('E>pst act: 1, 255\r\n', ctx)
+		assert.strictEqual(getPreset(ctx.echoData, 0), 255)
+		assert.deepStrictEqual(ctx.variables, { space1_preset: -1 })
+	})
+
+	it('skips zone chunks with missing fields', () => {
+		handleMessage('E>zone int: 1,,50\r\n', ctx)
+		assert.strictEqual(getZone(ctx.echoData, 0, 0), 0) // must NOT be overwritten
+		assert.ok(ctx.logs.some((l) => l.level === 'warn'))
 	})
 })
