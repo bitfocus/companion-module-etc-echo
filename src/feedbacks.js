@@ -62,7 +62,7 @@ export async function UpdateFeedbacks(self) {
 					return 0
 				}
 
-				return isOff ? 1 : 0
+				return isOff === 1
 			},
 		},
 		CheckInt: {

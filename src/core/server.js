@@ -2,29 +2,38 @@ import dgram from 'node:dgram'
 import { InstanceStatus } from '@companion-module/base'
 import { setOff, setPreset, setActiveSequence, setZone } from './state.js'
 
-/* Parse int and shift to 0-based for state */
-const toIdx = (v) => Math.max(0, (parseInt(v, 10) || 1) - 1)
+/** Parse int and shift to 0-based for state */
+const toIdx = (v) => {
+	const n = parseInt(v, 10)
+	if (Number.isNaN(n)) return -1
+	return Math.max(0, n - 1)
+}
 
 /** Process a single incoming UDP message */
 export function handleMessage(data, { echoData, log, setVariableValues, checkFeedbacks }) {
 	let m
+	let spNum
 
 	if (data.includes('E>zone int:')) {
 		for (const chunk of data.split('E>zone int: ').slice(1)) {
 			const [sp, zn, int] = chunk.split(',').map((s) => parseInt(s, 10))
-			if (!isNaN(sp)) {
-				if (!setZone(echoData, toIdx(sp), toIdx(zn), int & 0xff)) {
-					log('warn', `Bad zone data received: ${chunk}`)
-				}
+			if (Number.isNaN(sp) || Number.isNaN(zn) || Number.isNaN(int)) {
+				log('warn', `Bad zone data received: ${chunk}`)
+				continue
+			}
+
+			if (!setZone(echoData, toIdx(sp), toIdx(zn), int & 0xff)) {
+				log('warn', `Bad zone data received: ${chunk}`)
 			}
 		}
 		checkFeedbacks()
 		log('debug', 'Zone intensity data received')
-	} else if ((m = data.match(/^E>pst act:\s*(\d+),\s*(.+?)\s*$/))) {
+	} else if ((m = data.match(/^E>pst act:\s*(\d+),\s*(\d+)\s*$/))) {
 		const spIdx = toIdx(m[1])
 		const preset = parseInt(m[2].trim(), 10)
+		spNum = parseInt(m[1], 10)
 		if (setPreset(echoData, spIdx, preset)) {
-			setVariableValues({ [`space${parseInt(m[1], 10)}_preset`]: preset === 255 ? -1 : preset })
+			setVariableValues({ [`space${spNum}_preset`]: preset === 255 ? -1 : preset })
 			checkFeedbacks()
 			log('debug', `Preset data received: space ${spIdx}, preset ${preset}`)
 		} else {
@@ -33,13 +42,14 @@ export function handleMessage(data, { echoData, log, setVariableValues, checkFee
 	} else if ((m = data.match(/^E>space off:\s*(\d+),\s*(\d)\s*$/))) {
 		const spIdx = toIdx(m[1])
 		const off = m[2] === '1' ? 1 : 0
+		spNum = parseInt(m[1], 10)
 		if (setOff(echoData, spIdx, off)) {
-			setVariableValues({ [`space${parseInt(m[1], 10)}_off`]: off })
+			setVariableValues({ [`space${spNum}_off`]: off })
 			checkFeedbacks()
 			log('debug', `Space off data received: space ${spIdx}, off ${off}`)
 		}
 	} else if ((m = data.match(/^E>seq act:\s*(\d+),\s*(\d+)\s*$/))) {
-		const spNum = parseInt(m[1], 10)
+		spNum = parseInt(m[1], 10)
 		const spIdx = toIdx(m[1])
 		const seq = parseInt(m[2], 10)
 		if (setActiveSequence(echoData, spIdx, seq)) {
@@ -64,6 +74,7 @@ export function createUDPServer(self) {
 		self.updateStatus(InstanceStatus.ConnectionFailure, err.message)
 		self.log('error', 'Network error: ' + err.message)
 		socket.close()
+		self.udp = undefined
 	})
 
 	socket.on('listening', () => {
