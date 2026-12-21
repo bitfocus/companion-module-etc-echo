@@ -1,12 +1,12 @@
 import { InstanceBase, InstanceStatus, runEntrypoint } from '@companion-module/base'
-import { configFields } from './src/config.js'
-import { upgradeScripts } from './src/upgrades.js'
-import { UpdateActions } from './src/actions.js'
-import { UpdateFeedbacks } from './src/feedbacks.js'
-import { UpdateVariableDefinitions } from './src/variables.js'
-import { UpdatePresetDefinitions } from './src/presets.js'
-import { createUDPServer } from './src/core/server.js'
-import { createEchoState } from './src/core/state.js'
+import { configFields } from './config.js'
+import { upgradeScripts } from './upgrades.js'
+import { UpdateActions } from './actions.js'
+import { UpdateFeedbacks } from './feedbacks.js'
+import { UpdateVariableDefinitions } from './variables.js'
+import { UpdatePresetDefinitions } from './presets.js'
+import { createUDPServer } from './core/server.js'
+import { createEchoState } from './core/state.js'
 
 class ModuleInstance extends InstanceBase {
 	constructor(internal) {
